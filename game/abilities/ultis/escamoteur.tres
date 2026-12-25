@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/swap_effect.gd" id="3_swap"]
+
+[sub_resource type="Resource" id="Resource_swap"]
+script = ExtResource("3_swap")
+reach = 60.0
+fallback_distance = 32.0
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Échange de place"
+sound = &"ulti_escamoteur"
+description = "Marque le kart le plus loin devant jusqu'à 60 m. Après 1,5 s, vous échangez vos places à moins que le Fantôme intervienne. Personne à portée : bond de 32 m."
+color = Color(0.85, 0.35, 0.95, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_swap")])
+bot_moment = 24
+bot_wait_max = 12.0

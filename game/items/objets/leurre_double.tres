@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/decoy_effect.gd" id="3_decoy"]
+
+[sub_resource type="Resource" id="Decoy"]
+script = ExtResource("3_decoy")
+copies = 2
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Double leurre"
+description = "Lâche deux faux karts décalés derrière toi ou sur le côté. Chaque copie peut intercepter un tir."
+color = Color(0.22, 0.8, 0.84, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Decoy")])
+bot_moment = 19
+bot_wait_max = 10.0
+family = 1
+slot_tier = 2

@@ -1,0 +1,218 @@
+[gd_resource type="Resource" script_class="TrackDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://tracks/track_segment.gd" id="2_segment"]
+[ext_resource type="Resource" path="res://tracks/surfaces/sable.tres" id="3_sand"]
+[ext_resource type="Script" path="res://tracks/track_portal.gd" id="4_portal"]
+[ext_resource type="Resource" path="res://tracks/surfaces/booster.tres" id="5_booster"]
+[ext_resource type="Resource" path="res://tracks/surfaces/glace.tres" id="6_ice"]
+[ext_resource type="Resource" path="res://tracks/surfaces/boue.tres" id="7_mud"]
+[ext_resource type="Script" path="res://tracks/track_patch.gd" id="8_patch"]
+[ext_resource type="Script" path="res://tracks/track_branch.gd" id="9_branch"]
+[ext_resource type="Script" path="res://tracks/track_obstacle.gd" id="10_obstacle"]
+
+[sub_resource type="Resource" id="p_pad1"]
+script = ExtResource("8_patch")
+surface = ExtResource("5_booster")
+start = 6.0
+left = -3.0
+right = 3.0
+
+[sub_resource type="Resource" id="p_pad2"]
+script = ExtResource("8_patch")
+surface = ExtResource("5_booster")
+start = 30.0
+left = -6.0
+right = -1.0
+
+[sub_resource type="Resource" id="p_lava"]
+script = ExtResource("8_patch")
+surface = ExtResource("7_mud")
+start = 4.0
+length = 24.0
+left = -7.0
+right = -1.0
+
+[sub_resource type="Resource" id="p_ash"]
+script = ExtResource("8_patch")
+surface = ExtResource("6_ice")
+start = 2.0
+length = 28.0
+left = 0.5
+right = 7.0
+
+[sub_resource type="Resource" id="v01"]
+script = ExtResource("2_segment")
+label = "Ligne droite de départ"
+length = 70.0
+
+[sub_resource type="Resource" id="v02"]
+script = ExtResource("2_segment")
+label = "Virage 1 (R35)"
+radius = 35.0
+angle = 90.0
+
+[sub_resource type="Resource" id="v03"]
+script = ExtResource("2_segment")
+label = "Ligne droite de la bifurcation"
+length = 130.0
+
+[sub_resource type="Resource" id="v04"]
+script = ExtResource("2_segment")
+label = "Courbe relevée du flanc (R40)"
+radius = 40.0
+angle = 90.0
+rise = 2.0
+bank = 25.0
+transition = 30.0
+
+[sub_resource type="Resource" id="v05"]
+script = ExtResource("2_segment")
+label = "Montée vers le cratère"
+patches = Array[ExtResource("8_patch")]([SubResource("p_pad1")])
+length = 120.0
+rise = 6.0
+transition = 30.0
+
+[sub_resource type="Resource" id="v06"]
+script = ExtResource("2_segment")
+label = "Épingle du cratère (R24)"
+radius = 24.0
+angle = 180.0
+
+[sub_resource type="Resource" id="v07"]
+script = ExtResource("2_segment")
+label = "Descente du cratère"
+length = 80.0
+rise = -4.0
+
+[sub_resource type="Resource" id="v08"]
+script = ExtResource("2_segment")
+label = "Virage de la lave (R20)"
+patches = Array[ExtResource("8_patch")]([SubResource("p_lava")])
+radius = 20.0
+angle = -90.0
+rise = -1.0
+bank = -4.0
+
+[sub_resource type="Resource" id="v09"]
+script = ExtResource("2_segment")
+label = "Ligne droite de l'ouest"
+patches = Array[ExtResource("8_patch")]([SubResource("p_pad2")])
+length = 77.0
+
+[sub_resource type="Resource" id="v10"]
+script = ExtResource("2_segment")
+label = "Virage des cendres (R20)"
+patches = Array[ExtResource("8_patch")]([SubResource("p_ash")])
+radius = 20.0
+angle = -90.0
+rise = -1.0
+bank = -4.0
+
+[sub_resource type="Resource" id="v11"]
+script = ExtResource("2_segment")
+label = "Descente du galion"
+length = 85.0
+rise = -2.0
+
+[sub_resource type="Resource" id="v12"]
+script = ExtResource("2_segment")
+label = "Virage du port (R20)"
+radius = 20.0
+angle = 90.0
+
+[sub_resource type="Resource" id="v13"]
+script = ExtResource("2_segment")
+label = "Demi-tour du port (R20)"
+radius = 20.0
+angle = 90.0
+
+[sub_resource type="Resource" id="v14"]
+script = ExtResource("2_segment")
+label = "Arrivée (passerelle du galion)"
+length = 60.0
+ramp_height = 2.5
+ramp_length = 12.0
+
+[sub_resource type="Resource" id="b1"]
+script = ExtResource("2_segment")
+label = "Chemin de la clé : sortie (R30)"
+radius = 30.0
+angle = 60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b2"]
+script = ExtResource("2_segment")
+label = "Chemin de la clé : virage (R30)"
+radius = 30.0
+angle = -60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b3"]
+script = ExtResource("2_segment")
+label = "Chemin de la clé"
+surface = ExtResource("3_sand")
+length = 4.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b4"]
+script = ExtResource("2_segment")
+label = "Chemin de la clé : virage ensablé (R30)"
+surface = ExtResource("3_sand")
+radius = 30.0
+angle = -60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b5"]
+script = ExtResource("2_segment")
+label = "Chemin de la clé : retour (R30)"
+radius = 30.0
+angle = 60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="fork"]
+script = ExtResource("9_branch")
+label = "Chemin de la clé"
+from = 128.0
+to = 235.92304845413264
+segments = Array[ExtResource("2_segment")]([SubResource("b1"), SubResource("b2"), SubResource("b3"), SubResource("b4"), SubResource("b5")])
+
+[sub_resource type="Resource" id="anchor"]
+script = ExtResource("10_obstacle")
+label = "Ancre du galion"
+hit_message = "Touché par l'ancre !"
+distance = 775.0
+
+[sub_resource type="Resource" id="portal"]
+script = ExtResource("4_portal")
+key_distance = 181.96152422706632
+key_offset = 29.999999999999993
+gate_distance = 46.0
+gate_width = 10.0
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Volcan gris"
+laps = 3
+checkpoint_spacing = 44.0
+segments = Array[ExtResource("2_segment")]([SubResource("v01"), SubResource("v02"), SubResource("v03"), SubResource("v04"), SubResource("v05"), SubResource("v06"), SubResource("v07"), SubResource("v08"), SubResource("v09"), SubResource("v10"), SubResource("v11"), SubResource("v12"), SubResource("v13"), SubResource("v14")])
+road_width = 14.0
+shoulder_width = 5.0
+wall_height = 1.2
+wall_thickness = 1.0
+start_distance = 45.0
+grid_columns = 3
+grid_column_spacing = 4.5
+grid_row_spacing = 6.0
+grid_stagger = 1.5
+grid_front_gap = 4.0
+shortcut_from = 366.0
+shortcut_to = 559.0
+shortcut_width = 8.0
+shortcut_surface = ExtResource("3_sand")
+portal = SubResource("portal")
+branches = Array[ExtResource("9_branch")]([SubResource("fork")])
+item_rows = PackedFloat64Array(105, 335, 680)
+item_row_families = PackedStringArray("DTTA", "TDDA", "ADDT")
+obstacles = Array[ExtResource("10_obstacle")]([SubResource("anchor")])

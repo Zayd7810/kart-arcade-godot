@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BotSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://input/bot_skill.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+display_name = "Difficile"
+reaction_time = 0.07
+start_spread = 0.07
+line_wander = 0.4
+turn_error = 0.3
+grip_share = 0.96
+brake_share = 0.75
+turn_speed_error = 0.03
+drift_chance = 0.95
+drift_release_error = 2.0
+shortcut_chance = 0.85
+key_chance = 0.90
+item_aim = 1.0
+trap_awareness = 0.9
+decoy_belief = 0.15
+obstacle_timing = 0.03

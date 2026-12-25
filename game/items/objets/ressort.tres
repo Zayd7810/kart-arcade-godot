@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/spring_effect.gd" id="3_spring"]
+[ext_resource type="Resource" path="res://items/objets/ressort_double.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Spring"]
+script = ExtResource("3_spring")
+aura_color = Color(1, 0.69, 0.25, 0.42)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Ressort"
+description = "Bondis au-dessus d’un piège, d’une flaque ou d’un tir. Utilisé en l'air, il s'arme pour sauter dès l'atterrissage."
+color = Color(1, 0.69, 0.25, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Spring")])
+strong_version = ExtResource("4_strong")
+family = 1
+bot_moment = 9
+has_strong_form = true
+slot_tier = 1

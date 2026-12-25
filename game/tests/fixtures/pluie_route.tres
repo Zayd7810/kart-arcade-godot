@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/cloud_effect.gd" id="3_cloud"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="4_levers"]
+
+[sub_resource type="Resource" id="Resource_slippery"]
+script = ExtResource("4_levers")
+grip_factor = 0.35
+
+[sub_resource type="Resource" id="Resource_cloud"]
+script = ExtResource("3_cloud")
+target = 4
+length = 30.0
+width_share = 0.5
+lead_time = 1.0
+lead_min = 8.0
+form_time = 1.0
+duration = 8.0
+wet_after = 0.5
+levers = SubResource("Resource_slippery")
+screen_color = Color(0.3, 0.45, 0.75, 0.12)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Pluie"
+description = "Un nuage se forme devant le kart juste devant toi, sur sa moitié de la route : au bout d'une seconde, il pleut et la route glisse dessous pendant 8 s. On peut le contourner."
+color = Color(0.35, 0.6, 1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_cloud")])
+family = 0
+bot_moment = 6
+bot_wait_max = 10.0
+has_strong_form = true
+slot_tier = 1

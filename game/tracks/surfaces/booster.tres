@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tracks/surface_def.gd" id="1_surface"]
+
+[resource]
+script = ExtResource("1_surface")
+display_name = "Plaque de turbo"
+boost_duration = 1.0
+color = Color(0.62, 0.35, 0.95, 1)

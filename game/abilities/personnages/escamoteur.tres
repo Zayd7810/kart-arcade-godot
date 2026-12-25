@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://abilities/character_def.gd" id="1_character"]
+[ext_resource type="Resource" path="res://abilities/ultis/escamoteur.tres" id="2_ulti"]
+
+[resource]
+script = ExtResource("1_character")
+display_name = "Escamoteur"
+color = Color(0.85, 0.35, 0.95, 1)
+ulti = ExtResource("2_ulti")

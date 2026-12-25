@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CupDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/cup_def.gd" id="1_cup"]
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="2_track"]
+[ext_resource type="Resource" path="res://tracks/circuit_gris.tres" id="3_gris"]
+[ext_resource type="Resource" path="res://tracks/circuit_limites.tres" id="4_limites"]
+
+[resource]
+script = ExtResource("1_cup")
+display_name = "Coupe d'essai"
+tracks = Array[ExtResource("2_track")]([ExtResource("3_gris"), ExtResource("4_limites"), ExtResource("3_gris"), ExtResource("4_limites")])
+laps = 0

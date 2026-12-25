@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tracks/surface_def.gd" id="1_surface"]
+
+[resource]
+script = ExtResource("1_surface")
+display_name = "Boue"
+speed_factor = 0.6
+acceleration_factor = 0.6
+grip_factor = 0.85
+drag = 4.0
+color = Color(0.40, 0.29, 0.18, 1)
+rolling_sound = &"sol_boue"

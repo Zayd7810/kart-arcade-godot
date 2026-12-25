@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/slip_hazard_effect.gd" id="3_patch"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="4_levers"]
+
+[sub_resource type="Resource" id="Slippery"]
+script = ExtResource("4_levers")
+grip_factor = 0.25
+steer_factor = 0.5
+
+[sub_resource type="Resource" id="Patch"]
+script = ExtResource("3_patch")
+screen_color = Color(0.28, 0.2, 0.4, 0.15)
+launch = 1
+lifetime = 10.0
+radius = 1.7
+owner_safe_time = 1.0
+levers = SubResource("Slippery")
+slide_after = 2.0
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Flaque d’huile"
+description = "Pose derrière toi une flaque qui tient 10 s et fait glisser environ 2 s avec un volant mou."
+color = Color(0.31, 0.2, 0.46, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Patch")])
+family = 1
+bot_moment = 2
+bot_wait_max = 10.0
+has_strong_form = false
+slot_tier = 0

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+
+[sub_resource type="Resource" id="Resource_boost"]
+script = ExtResource("3_boost")
+duration = 1.5
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Triple turbo"
+description = "Trois turbos d'une seconde et demie, un par appui."
+color = Color(1, 0.6, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_boost")])
+uses = 3
+slot_tier = 2

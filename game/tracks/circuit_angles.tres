@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="TrackDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://tracks/track_segment.gd" id="2_segment"]
+
+[sub_resource type="Resource" id="s01"]
+script = ExtResource("2_segment")
+label = "Ligne droite de départ"
+length = 220.0
+transition = 40.0
+
+[sub_resource type="Resource" id="s02"]
+script = ExtResource("2_segment")
+label = "Virage 1 (R30, à plat)"
+radius = 30.0
+angle = 90.0
+
+[sub_resource type="Resource" id="s03"]
+script = ExtResource("2_segment")
+label = "Avant la bosse"
+length = 40.0
+
+[sub_resource type="Resource" id="s04"]
+script = ExtResource("2_segment")
+label = "Montée (15 %)"
+length = 60.0
+rise = 9.0
+
+[sub_resource type="Resource" id="s05"]
+script = ExtResource("2_segment")
+label = "Sommet"
+length = 40.0
+
+[sub_resource type="Resource" id="s06"]
+script = ExtResource("2_segment")
+label = "Descente (15 %)"
+length = 60.0
+rise = -9.0
+
+[sub_resource type="Resource" id="s07"]
+script = ExtResource("2_segment")
+label = "Vers le virage à 30°"
+length = 60.0
+
+[sub_resource type="Resource" id="s08"]
+script = ExtResource("2_segment")
+label = "Virage penché à 30° (R40)"
+radius = 40.0
+angle = 90.0
+bank = 30.0
+transition = 30.0
+
+[sub_resource type="Resource" id="s09"]
+script = ExtResource("2_segment")
+label = "Ligne droite du milieu"
+length = 215.0
+transition = 30.0
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2_segment")
+label = "Virage penché à 50° (R50)"
+radius = 50.0
+angle = 90.0
+bank = 50.0
+transition = 40.0
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2_segment")
+label = "Avant la côte"
+length = 40.0
+transition = 40.0
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2_segment")
+label = "Montée raide (24 %)"
+length = 50.0
+rise = 12.0
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2_segment")
+label = "Palier"
+length = 30.0
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2_segment")
+label = "Descente raide (24 %)"
+length = 50.0
+rise = -12.0
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2_segment")
+label = "Vers le virage à 70°"
+length = 55.0
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2_segment")
+label = "Virage penché à 70° (R55)"
+radius = 55.0
+angle = 90.0
+bank = 70.0
+transition = 40.0
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Essai des angles"
+laps = 3
+segments = Array[ExtResource("2_segment")]([SubResource("s01"), SubResource("s02"), SubResource("s03"), SubResource("s04"), SubResource("s05"), SubResource("s06"), SubResource("s07"), SubResource("s08"), SubResource("s09"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16")])
+road_width = 14.0
+shoulder_width = 5.0
+wall_height = 1.2
+wall_thickness = 1.0
+start_distance = 60.0
+grid_columns = 3
+grid_column_spacing = 4.5
+grid_row_spacing = 6.0
+grid_stagger = 1.5
+grid_front_gap = 4.0
+item_rows = PackedFloat64Array(140, 700, 1075)
+item_row_families = PackedStringArray("DTTA", "TDDA", "ADDT")

@@ -1,0 +1,12 @@
+; Standalone bench project, not part of the game (see bench.gd).
+; comparer.cmd picks the physics engine through override.cfg.
+
+config_version=5
+
+[application]
+
+config/name="bench-physique"
+
+[physics]
+
+common/physics_ticks_per_second=60

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	width: 100%;
+	height: 100%;
+}
+
+html, body {
+	position: fixed;
+	inset: 0;
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	overscroll-behavior: none;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+#canvas {
+	display: block;
+	touch-action: none;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: $GODOT_SPLASH_COLOR;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+	z-index: 20;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 12%;
+	width: 60%;
+	max-width: 420px;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	line-height: 1.4;
+	margin: 0 1.5rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 21;
+}
+
+#start-overlay {
+	position: fixed;
+	inset: 0;
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 0.8rem;
+	background: rgba(8, 10, 16, 0.72);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	text-align: center;
+	padding: 1.5rem;
+	z-index: 15;
+	touch-action: manipulation;
+}
+
+#start-overlay .start-btn {
+	background: #ffb833;
+	color: #111318;
+	font-size: 1.35rem;
+	font-weight: 700;
+	padding: 0.9rem 1.8rem;
+	border-radius: 0.75rem;
+	border: none;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+#start-overlay .start-sub {
+	color: #d6dbe6;
+	font-size: 0.95rem;
+	max-width: 30rem;
+}
+
+#portrait-banner {
+	position: fixed;
+	top: env(safe-area-inset-top, 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	display: none;
+	background: rgba(15, 18, 28, 0.88);
+	color: #ffd066;
+	border: 1px solid rgba(255, 208, 102, 0.45);
+	border-radius: 999px;
+	padding: 0.4rem 1rem;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 0.85rem;
+	font-weight: 600;
+	z-index: 16;
+	pointer-events: none;
+	white-space: nowrap;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			Ton navigateur ne prend pas en charge le jeu WebGL.
+		</canvas>
+
+		<noscript>
+			JavaScript est nécessaire pour lancer le jeu.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<div id="start-overlay" role="button" tabindex="0">
+			<div class="start-btn">Touche pour commencer</div>
+			<div class="start-sub" id="start-hint">Active le son dans Safari et passe en plein écran.</div>
+		</div>
+
+		<div id="portrait-banner">Tourne ton téléphone en mode paysage</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+
+// Keep track of Web Audio contexts so the first user tap unlocks iOS Safari audio,
+// and avoid crashing in GodotAudio.init when served over plain LAN HTTP where
+// audioWorklet is undefined (Godot then falls back to ScriptProcessorNode).
+const __kartAudioContexts = [];
+(function () {
+	const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+	if (!NativeAudioContext) {
+		return;
+	}
+	const hasWorklet = 'audioWorklet' in NativeAudioContext.prototype;
+	const WrappedAudioContext = function (options) {
+		const ctx = options !== undefined ? new NativeAudioContext(options) : new NativeAudioContext();
+		__kartAudioContexts.push(ctx);
+		if (!hasWorklet && !('audioWorklet' in ctx)) {
+			let firstAccess = true;
+			Object.defineProperty(ctx, 'audioWorklet', {
+				configurable: true,
+				get: function () {
+					if (firstAccess) {
+						firstAccess = false;
+						return { addModule: function () { return Promise.resolve(); } };
+					}
+					return undefined;
+				},
+			});
+		}
+		return ctx;
+	};
+	WrappedAudioContext.prototype = NativeAudioContext.prototype;
+	window.AudioContext = WrappedAudioContext;
+	if (window.webkitAudioContext) {
+		window.webkitAudioContext = WrappedAudioContext;
+	}
+}());
+
+// Prevent iOS Safari pinch-to-zoom and accidental scrolling while driving.
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener('gestureend', function (e) { e.preventDefault(); }, { passive: false });
+
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+	const startOverlay = document.getElementById('start-overlay');
+	const startHint = document.getElementById('start-hint');
+	const portraitBanner = document.getElementById('portrait-banner');
+	const canvas = document.getElementById('canvas');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function isTouchDevice() {
+		return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+	}
+
+	function updateOrientationBanner() {
+		const portrait = isTouchDevice() && window.innerHeight > window.innerWidth;
+		portraitBanner.style.display = portrait ? 'block' : 'none';
+		if (portrait && startHint) {
+			startHint.textContent = 'Tourne ton iPhone en mode paysage pour profiter des commandes tactiles et du son.';
+		} else if (startHint) {
+			startHint.textContent = 'Active le son dans Safari et lance la course.';
+		}
+	}
+
+	window.addEventListener('resize', updateOrientationBanner);
+	window.addEventListener('orientationchange', updateOrientationBanner);
+	updateOrientationBanner();
+
+	function unlockAudioAndStart() {
+		for (let i = 0; i < __kartAudioContexts.length; i++) {
+			const ctx = __kartAudioContexts[i];
+			try {
+				if (ctx && ctx.state !== 'running' && typeof ctx.resume === 'function') {
+					ctx.resume();
+				}
+				if (ctx && ctx.createBuffer && ctx.createBufferSource) {
+					const buf = ctx.createBuffer(1, 1, 22050);
+					const src = ctx.createBufferSource();
+					src.buffer = buf;
+					src.connect(ctx.destination);
+					src.start(0);
+				}
+			} catch (err) {
+				// Ignore audio unlock errors on restricted contexts.
+			}
+		}
+		startOverlay.style.display = 'none';
+		if (canvas && typeof canvas.focus === 'function') {
+			canvas.focus();
+		}
+	}
+
+	startOverlay.addEventListener('touchend', function (e) {
+		e.preventDefault();
+		unlockAudioAndStart();
+	}, { passive: false });
+	startOverlay.addEventListener('click', unlockAudioAndStart);
+	window.addEventListener('keydown', function () {
+		if (startOverlay.style.display === 'flex') {
+			unlockAudioAndStart();
+		}
+	});
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('Une erreur inconnue est survenue.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = [];
+	if (!Engine.isWebGLAvailable(2)) {
+		missing.push('WebGL 2 - Vérifie que WebGL 2 est activé dans le navigateur.');
+	}
+	if (!Engine.isFetchAvailable()) {
+		missing.push('Fetch - Navigateur trop ancien.');
+	}
+	if (GODOT_THREADS_ENABLED) {
+		if (!Engine.isCrossOriginIsolated()) {
+			missing.push('Cross-Origin Isolation manquant pour le mode threads.');
+		}
+		if (!Engine.isSharedArrayBufferAvailable()) {
+			missing.push('SharedArrayBuffer manquant pour le mode threads.');
+		}
+	}
+
+	if (missing.length !== 0) {
+		const missingMsg = 'Erreur\nFonctionnalités manquantes pour lancer le jeu :\n';
+		displayFailureNotice(missingMsg + missing.join('\n'));
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+			startOverlay.style.display = 'flex';
+			updateOrientationBanner();
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="4_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+
+[sub_resource type="Resource" id="Resource_boost"]
+script = ExtResource("3_boost")
+duration = 5.0
+
+[sub_resource type="Resource" id="Resource_dash"]
+script = ExtResource("5_levers")
+speed_factor = 1.2
+
+[sub_resource type="Resource" id="Resource_untouchable"]
+script = ExtResource("4_lever")
+duration = 5.0
+levers = SubResource("Resource_dash")
+aura_color = Color(1, 0.85, 0.2, 0.4)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Super-turbo"
+sound = &"ulti_fonceur"
+description = "5 s de turbo plus rapide (vitesse ×1,20), en restant vulnérable aux coups."
+color = Color(1, 0.75, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_boost"), SubResource("Resource_untouchable")])
+bot_moment = 34
+bot_wait_max = 6.0

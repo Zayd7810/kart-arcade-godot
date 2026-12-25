@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/steal_effect.gd" id="3_steal"]
+
+[sub_resource type="Resource" id="Steal"]
+script = ExtResource("3_steal")
+reach = 20.0
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Vol longue portée"
+description = "Prend l'objet inutilisé du kart juste derrière au classement, à 20 m ou moins. Un essai raté dépense le vol."
+color = Color(0.26, 0.94, 1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Steal")])
+bot_moment = 18
+family = 1
+slot_tier = 2

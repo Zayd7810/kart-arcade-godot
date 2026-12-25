@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="StageDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://progression/stage_def.gd" id="1_stage"]
+[ext_resource type="Script" path="res://progression/stage_event_def.gd" id="2_event"]
+[ext_resource type="Resource" path="res://tracks/circuit_limites.tres" id="3_limites"]
+[ext_resource type="Resource" path="res://tracks/circuit_gris.tres" id="4_gris"]
+[ext_resource type="Resource" path="res://input/bots/moyen.tres" id="5_moyen"]
+[ext_resource type="Resource" path="res://items/objets/dash.tres" id="6_dash"]
+
+[sub_resource type="Resource" id="ev_1"]
+script = ExtResource("2_event")
+mode = 2
+track = ExtResource("3_limites")
+laps = 0
+
+[sub_resource type="Resource" id="ev_2"]
+script = ExtResource("2_event")
+mode = 3
+track = ExtResource("4_gris")
+laps = 3
+time_trial_thresholds = PackedFloat64Array(95, 85, 75)
+
+[resource]
+script = ExtResource("1_stage")
+id = &"exemple_etape_2"
+display_name = "Élimination et chrono (exemple, à remplacer)"
+note = "Exemple, à remplacer : étape 2 mêlant Élimination et Contre-la-montre."
+events = Array[ExtResource("2_event")]([SubResource("ev_1"), SubResource("ev_2")])
+bot_skill = ExtResource("5_moyen")
+items_enabled = true
+require_gold_to_pass = false
+is_duel = false
+pass_points = 12
+bronze_points = 12
+silver_points = 20
+gold_points = 26
+first_clear_money = 120
+replay_money = 0
+guaranteed_item = ExtResource("6_dash")
+trial_item = ExtResource("6_dash")

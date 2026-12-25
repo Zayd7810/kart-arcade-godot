@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="StageDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://progression/stage_def.gd" id="1_stage"]
+[ext_resource type="Script" path="res://progression/stage_event_def.gd" id="2_event"]
+[ext_resource type="Resource" path="res://tracks/circuit_gris.tres" id="3_gris"]
+[ext_resource type="Resource" path="res://tracks/circuit_limites.tres" id="4_limites"]
+[ext_resource type="Resource" path="res://input/bots/facile.tres" id="5_facile"]
+[ext_resource type="Resource" path="res://items/objets/bouclier.tres" id="6_bouclier"]
+
+[sub_resource type="Resource" id="ev_1"]
+script = ExtResource("2_event")
+mode = 1
+track = ExtResource("3_gris")
+laps = 3
+
+[sub_resource type="Resource" id="ev_2"]
+script = ExtResource("2_event")
+mode = 0
+track = ExtResource("4_limites")
+laps = 2
+
+[resource]
+script = ExtResource("1_stage")
+id = &"exemple_etape_1"
+display_name = "Grand prix d'ouverture (exemple, à remplacer)"
+note = "Exemple, à remplacer : étape 1 sur le circuit gris et le circuit des limites."
+events = Array[ExtResource("2_event")]([SubResource("ev_1"), SubResource("ev_2")])
+bot_skill = ExtResource("5_facile")
+items_enabled = true
+require_gold_to_pass = false
+is_duel = false
+pass_points = 12
+bronze_points = 12
+silver_points = 20
+gold_points = 26
+first_clear_money = 100
+replay_money = 0
+guaranteed_item = ExtResource("6_bouclier")
+trial_item = ExtResource("6_bouclier")

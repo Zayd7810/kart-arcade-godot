@@ -1,0 +1,152 @@
+[gd_resource type="Resource" script_class="TrackDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://tracks/track_segment.gd" id="2_segment"]
+[ext_resource type="Resource" path="res://tracks/surfaces/sable.tres" id="3_sand"]
+
+[ext_resource type="Script" path="res://tracks/track_portal.gd" id="4_portal"]
+
+[sub_resource type="Resource" id="s01"]
+script = ExtResource("2_segment")
+label = "Ligne droite de départ"
+length = 70.0
+
+[sub_resource type="Resource" id="s02"]
+script = ExtResource("2_segment")
+label = "Virage 1 (R35)"
+radius = 35.0
+angle = 90.0
+
+[sub_resource type="Resource" id="s03"]
+script = ExtResource("2_segment")
+label = "Ligne droite du saut"
+length = 90.0
+ramp_height = 1.8
+ramp_length = 10.0
+
+[sub_resource type="Resource" id="s04"]
+script = ExtResource("2_segment")
+label = "Grande courbe (R60)"
+radius = 60.0
+angle = 90.0
+
+[sub_resource type="Resource" id="s05"]
+script = ExtResource("2_segment")
+label = "Avant le sable"
+length = 15.0
+
+[sub_resource type="Resource" id="s06"]
+script = ExtResource("2_segment")
+label = "Sable"
+length = 40.0
+surface = ExtResource("3_sand")
+
+[sub_resource type="Resource" id="s07"]
+script = ExtResource("2_segment")
+label = "Après le sable"
+length = 15.0
+
+[sub_resource type="Resource" id="s08"]
+script = ExtResource("2_segment")
+label = "Virage serré (R18)"
+radius = 18.0
+angle = 90.0
+
+[sub_resource type="Resource" id="s09"]
+script = ExtResource("2_segment")
+label = "Avant le raccourci"
+length = 25.0
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2_segment")
+label = "Gauche (R25)"
+radius = 25.0
+angle = -90.0
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2_segment")
+label = "Descente vers l'épingle"
+length = 20.0
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2_segment")
+label = "Épingle (R12)"
+radius = 12.0
+angle = 180.0
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2_segment")
+label = "Remontée de l'épingle"
+length = 20.0
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2_segment")
+label = "Gauche serrée (R20)"
+radius = 20.0
+angle = -90.0
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2_segment")
+label = "Ligne droite du retour"
+length = 43.0
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2_segment")
+label = "Dernier virage (R30)"
+radius = 30.0
+angle = 90.0
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("2_segment")
+label = "Arrivée"
+length = 18.0
+
+[sub_resource type="Resource" id="trial_down"]
+script = ExtResource("2_segment")
+label = "Descente vers l'épingle"
+length = 40.0
+
+[sub_resource type="Resource" id="trial_up"]
+script = ExtResource("2_segment")
+label = "Remontée de l'épingle"
+length = 40.0
+
+[sub_resource type="Resource" id="portal"]
+script = ExtResource("4_portal")
+key_distance = 152.0
+key_offset = 13.0
+gate_distance = 31.0
+gate_width = 10.0
+trial_segments = Array[ExtResource("2_segment")]([SubResource("s01"), SubResource("s02"), SubResource("s03"), SubResource("s04"), SubResource("s05"), SubResource("s06"), SubResource("s07"), SubResource("s08"), SubResource("s09"), SubResource("s10"), SubResource("trial_down"), SubResource("s12"), SubResource("trial_up"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17")])
+trial_shortcut_to = 620.885
+trial_item_rows = PackedFloat64Array(145, 418, 640)
+detour_mark_length = 21.0
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Circuit gris"
+laps = 3
+segments = Array[ExtResource("2_segment")]([SubResource("s01"), SubResource("s02"), SubResource("s03"), SubResource("s04"), SubResource("s05"), SubResource("s06"), SubResource("s07"), SubResource("s08"), SubResource("s09"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17")])
+road_width = 14.0
+shoulder_width = 5.0
+wall_height = 1.2
+wall_thickness = 1.0
+start_distance = 45.0
+grid_columns = 3
+world = &"pirates"
+road_colors = PackedColorArray(0.873, 0.8, 0.667, 1, 0.83, 0.755, 0.625, 1)
+grass_colors = PackedColorArray(0.49, 0.71, 0.385, 1, 0.45, 0.66, 0.35, 1)
+offroad_colors = PackedColorArray(0.76, 0.69, 0.56, 1, 0.7, 0.63, 0.51, 1)
+wall_color = Color(0.52, 0.38, 0.26, 1)
+ramp_color = Color(0.62, 0.43, 0.26, 1)
+grid_column_spacing = 4.5
+grid_row_spacing = 6.0
+grid_stagger = 1.5
+grid_front_gap = 4.0
+shortcut_from = 432.5
+shortcut_to = 580.885
+shortcut_width = 6.0
+shortcut_surface = ExtResource("3_sand")
+portal = SubResource("portal")
+item_rows = PackedFloat64Array(145, 418, 600)
+item_row_families = PackedStringArray("DTTA", "TDDA", "ADDT")

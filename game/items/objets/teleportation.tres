@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/teleport_effect.gd" id="3_teleport"]
+[ext_resource type="Resource" path="res://items/objets/teleportation_longue.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Teleport"]
+script = ExtResource("3_teleport")
+distance = 28.0
+always_find_safe = true
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Téléportation courte"
+description = "Téléporte 28 m devant sur ta voie (ou au premier endroit sûr juste après, sinon juste avant), en gardant ta vitesse."
+color = Color(0.45, 0.91, 1.0, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Teleport")])
+strong_version = ExtResource("4_strong")
+bot_moment = 10
+has_strong_form = true
+slot_tier = 1

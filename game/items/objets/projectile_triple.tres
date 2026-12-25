@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="3_hazard"]
+
+[sub_resource type="Resource" id="Resource_hazard"]
+script = ExtResource("3_hazard")
+speed = 48.3
+lifetime = 4.35
+radius = 0.5
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Triple projectile"
+description = "Trois projectiles longue portée (environ 210 m), un par appui, devant ou derrière toi."
+can_aim_back = true
+color = Color(0.95, 0.25, 0.45, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_hazard")])
+uses = 3
+bot_moment = 1
+family = 0
+slot_tier = 2

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="3_hazard"]
+[ext_resource type="Resource" path="res://items/objets/boule_arriere_triple.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Resource_hazard"]
+script = ExtResource("3_hazard")
+launch = 1
+speed = 10.0
+lifetime = 5.0
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Boule arrière"
+description = "Lâchée derrière toi, elle recule le long de la route pendant 5 s et touche le premier kart sur sa ligne."
+color = Color(0.7, 0.95, 0.2, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_hazard")])
+strong_version = ExtResource("4_strong")
+bot_moment = 2
+family = 1
+has_strong_form = true
+slot_tier = 1

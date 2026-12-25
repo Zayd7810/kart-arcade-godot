@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ItemRules" load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://items/item_rules.gd" id="1_rules"]
+[ext_resource type="Script" path="res://items/item_def.gd" id="2_item"]
+[ext_resource type="Resource" path="res://items/objets/turbo.tres" id="3_turbo"]
+[ext_resource type="Resource" path="res://items/objets/projectile.tres" id="4_projectile"]
+[ext_resource type="Resource" path="res://items/objets/piege.tres" id="5_trap"]
+[ext_resource type="Resource" path="res://items/objets/turbo_tout_terrain.tres" id="6_all_terrain"]
+[ext_resource type="Resource" path="res://items/objets/bombe.tres" id="7_bomb"]
+[ext_resource type="Resource" path="res://items/objets/boule_arriere.tres" id="8_back_ball"]
+[ext_resource type="Script" path="res://items/item_deck.gd" id="9_deck"]
+[ext_resource type="Resource" path="res://items/decks/classique.tres" id="10_classic"]
+[ext_resource type="Resource" path="res://items/decks/artilleur.tres" id="11_gunner"]
+[ext_resource type="Resource" path="res://items/decks/rempart.tres" id="12_wall"]
+[ext_resource type="Resource" path="res://items/decks/herisson.tres" id="13_hedgehog"]
+[ext_resource type="Resource" path="res://items/decks/bolide.tres" id="14_rocket"]
+[ext_resource type="Resource" path="res://items/decks/baroudeur.tres" id="15_rover"]
+[ext_resource type="Resource" path="res://abilities/jauge.tres" id="16_gauge"]
+[ext_resource type="Resource" path="res://items/objets/fusee.tres" id="17_rocket_item"]
+[ext_resource type="Resource" path="res://items/objets/nuage.tres" id="18_cloud"]
+[ext_resource type="Resource" path="res://items/objets/mur.tres" id="19_wall"]
+[ext_resource type="Resource" path="res://items/objets/soin.tres" id="20_soin"]
+[ext_resource type="Resource" path="res://items/objets/averse.tres" id="21_averse"]
+[ext_resource type="Resource" path="res://items/decks/modele_a/equilibre_a.tres" id="22_a1"]
+[ext_resource type="Resource" path="res://items/decks/modele_a/tete_a.tres" id="23_a2"]
+[ext_resource type="Resource" path="res://items/decks/modele_a/remontee_a.tres" id="24_a3"]
+[ext_resource type="Resource" path="res://items/decks/modele_a/assaut_a.tres" id="25_a4"]
+[ext_resource type="Resource" path="res://items/decks/modele_b/classique_b.tres" id="26_b1"]
+[ext_resource type="Resource" path="res://items/decks/modele_b/artilleur_b.tres" id="27_b2"]
+[ext_resource type="Resource" path="res://items/decks/modele_b/rempart_b.tres" id="28_b3"]
+[ext_resource type="Resource" path="res://items/decks/modele_b/baroudeur_b.tres" id="29_b4"]
+
+[resource]
+script = ExtResource("1_rules")
+items = Array[ExtResource("2_item")]([ExtResource("3_turbo"), ExtResource("4_projectile"), ExtResource("5_trap"), ExtResource("6_all_terrain"), ExtResource("7_bomb"), ExtResource("8_back_ball"), ExtResource("17_rocket_item"), ExtResource("18_cloud"), ExtResource("19_wall"), ExtResource("20_soin"), ExtResource("21_averse")])
+gauge = ExtResource("16_gauge")
+decks = Array[ExtResource("9_deck")]([ExtResource("10_classic"), ExtResource("11_gunner"), ExtResource("12_wall"), ExtResource("13_hedgehog"), ExtResource("14_rocket"), ExtResource("15_rover")])
+decks_a = Array[ExtResource("9_deck")]([ExtResource("22_a1"), ExtResource("23_a2"), ExtResource("24_a3"), ExtResource("25_a4")])
+decks_b = Array[ExtResource("9_deck")]([ExtResource("26_b1"), ExtResource("27_b2"), ExtResource("28_b3"), ExtResource("29_b4")])

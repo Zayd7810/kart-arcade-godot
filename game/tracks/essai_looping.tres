@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="TrackDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://tracks/track_segment.gd" id="2_segment"]
+
+[sub_resource type="Resource" id="run_up"]
+script = ExtResource("2_segment")
+label = "Ligne droite d'élan"
+length = 150.0
+grass_side = 3
+
+[sub_resource type="Resource" id="loop"]
+script = ExtResource("2_segment")
+label = "Looping (R8)"
+loop_radius = 8.0
+loop_shift = 14.0
+
+[sub_resource type="Resource" id="after_loop"]
+script = ExtResource("2_segment")
+label = "Sortie du looping"
+length = 60.0
+grass_side = 3
+stick = true
+
+[sub_resource type="Resource" id="wall"]
+script = ExtResource("2_segment")
+label = "Virage-mur à 90°"
+radius = 44.0
+angle = 90.0
+bank = 90.0
+transition = 60.0
+grass_side = 3
+stick = true
+
+[sub_resource type="Resource" id="overhang"]
+script = ExtResource("2_segment")
+label = "Surplomb à 105°"
+radius = 44.0
+angle = 90.0
+bank = 105.0
+transition = 30.0
+grass_side = 3
+stick = true
+
+[sub_resource type="Resource" id="level_out"]
+script = ExtResource("2_segment")
+label = "Descente du surplomb"
+length = 70.0
+bank = 55.0
+transition = 69.0
+grass_side = 3
+stick = true
+
+[sub_resource type="Resource" id="flat_exit"]
+script = ExtResource("2_segment")
+label = "Replat après le surplomb"
+length = 65.0
+transition = 65.0
+grass_side = 3
+stick = true
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("2_segment")
+label = "Ligne droite du retour"
+length = 79.3880159757797
+grass_side = 3
+
+[sub_resource type="Resource" id="last_turn"]
+script = ExtResource("2_segment")
+label = "Demi-tour à plat"
+radius = 51.0
+angle = 180.0
+grass_side = 3
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Essai du looping"
+laps = 2
+segments = Array[ExtResource("2_segment")]([SubResource("run_up"), SubResource("loop"), SubResource("after_loop"), SubResource("wall"), SubResource("overhang"), SubResource("level_out"), SubResource("flat_exit"), SubResource("back"), SubResource("last_turn")])
+road_width = 10.0
+shoulder_width = 1.0
+wall_thickness = 0.5
+start_distance = 32.0
+grid_column_spacing = 3.0

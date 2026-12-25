@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/shrink_effect.gd" id="3_shrink"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="4_hazard"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+
+[sub_resource type="Resource" id="Resource_shrink_levers"]
+script = ExtResource("5_levers")
+speed_factor = 0.78
+acceleration_factor = 0.85
+
+[sub_resource type="Resource" id="Resource_touch_hit"]
+script = ExtResource("4_hazard")
+hit_time = 0.75
+
+[sub_resource type="Resource" id="Resource_shrink"]
+script = ExtResource("3_shrink")
+touch_hit = SubResource("Resource_touch_hit")
+duration = 8.0
+visual_scale = Vector3(0.45, 0.45, 0.45)
+levers = SubResource("Resource_shrink_levers")
+mark_title = "Rétréci"
+mark_color = Color(0.68, 0.48, 1, 1)
+aura_color = Color(0.55, 0.35, 0.95, 0.25)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Rétrécissement"
+sound = &"ulti_retrecissement"
+description = "Pendant 8 s, tous les autres rétrécissent, roulent moins vite et partent en tête-à-queue dès qu'un kart les touche."
+color = Color(0.55, 0.35, 0.95, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_shrink")])
+bot_moment = 28
+bot_wait_max = 12.0

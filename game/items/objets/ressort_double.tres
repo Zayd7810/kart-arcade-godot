@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/spring_effect.gd" id="3_spring"]
+
+[sub_resource type="Resource" id="Spring"]
+script = ExtResource("3_spring")
+aura_color = Color(1, 0.69, 0.25, 0.42)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Double ressort"
+description = "Deux bonds utilisables au sol comme en l'air (s'arme pour l'atterrissage)."
+color = Color(1, 0.69, 0.25, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Spring")])
+uses = 2
+family = 1
+bot_moment = 9
+slot_tier = 2

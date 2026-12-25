@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDeck" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_deck.gd" id="1_deck"]
+[ext_resource type="Resource" path="res://items/objets/bombe.tres" id="2_attack"]
+[ext_resource type="Resource" path="res://items/objets/soin.tres" id="3_defence"]
+[ext_resource type="Resource" path="res://items/objets/turbo_tout_terrain.tres" id="4_boost"]
+[ext_resource type="Resource" path="res://items/objets/fusee.tres" id="5_free"]
+
+[resource]
+script = ExtResource("1_deck")
+display_name = "Baroudeur"
+attack = ExtResource("2_attack")
+defence = ExtResource("3_defence")
+boost = ExtResource("4_boost")
+free = ExtResource("5_free")

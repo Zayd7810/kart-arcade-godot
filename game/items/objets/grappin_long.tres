@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/grapple_effect.gd" id="3_grapple"]
+
+[sub_resource type="Resource" id="Grapple"]
+script = ExtResource("3_grapple")
+reach = 60.0
+duration = 2.0
+pull_speed = 18.0
+brake_rate = 5.0
+ends_on_hit = true
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Grappin long"
+description = "Tire droit devant toi jusqu'à 60 m et te tracte fortement pendant environ 2 s si le crochet touche un kart."
+color = Color(1, 0.82, 0.28, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Grapple")])
+bot_moment = 11
+slot_tier = 2

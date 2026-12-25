@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="4_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+[ext_resource type="Resource" path="res://items/objets/turbo_tout_terrain_super.tres" id="6_strong"]
+
+[sub_resource type="Resource" id="Resource_boost"]
+script = ExtResource("3_boost")
+duration = 2.5
+
+[sub_resource type="Resource" id="Resource_rough"]
+script = ExtResource("5_levers")
+ignore_rough = true
+
+[sub_resource type="Resource" id="Resource_all_terrain"]
+script = ExtResource("4_lever")
+duration = 2.5
+levers = SubResource("Resource_rough")
+ends_on_hit = true
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Turbo tout-terrain"
+description = "2,5 s de turbo pendant lesquelles l'herbe et le sable sont aussi rapides que la route : pour le raccourci, ou pour couper un virage."
+color = Color(1, 0.6, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_boost"), SubResource("Resource_all_terrain")])
+strong_version = ExtResource("6_strong")
+bot_moment = 4
+bot_wait_max = 30.0
+slot_tier = 1

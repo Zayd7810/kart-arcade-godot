@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/ricochet_effect.gd" id="3_ricochet"]
+[ext_resource type="Resource" path="res://items/objets/ricochet_triple.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Resource_ricochet"]
+script = ExtResource("3_ricochet")
+allow_air_launch = true
+speed = 43.7
+lifetime = 3.48
+radius = 0.45
+hit_time = 0.75
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Ricochet"
+description = "Tire une bille devant ou derrière toi, même en l'air, sur environ 150 m avec jusqu’à deux rebonds."
+can_aim_back = true
+color = Color(1, 0.72, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_ricochet")])
+strong_version = ExtResource("4_strong")
+bot_moment = 13
+family = 0
+has_strong_form = true
+slot_tier = 1

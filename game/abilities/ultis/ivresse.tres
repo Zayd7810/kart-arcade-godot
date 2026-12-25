@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/drunk_effect.gd" id="3_drunk"]
+
+[sub_resource type="Resource" id="Resource_drunk"]
+script = ExtResource("3_drunk")
+aura_color = Color(0.85, 0.35, 0.9, 0.25)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Ivresse"
+description = "Pendant 6 s, la vue de tous les autres karts ondule, leurs couleurs bavent et leur direction devient molle et en retard."
+color = Color(0.85, 0.35, 0.9, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_drunk")])
+bot_moment = 31
+bot_wait_max = 10.0

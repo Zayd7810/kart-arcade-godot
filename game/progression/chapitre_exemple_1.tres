@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ChapterDef" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://progression/chapter_def.gd" id="1_chapter"]
+[ext_resource type="Script" path="res://progression/stage_def.gd" id="2_stage"]
+[ext_resource type="Resource" path="res://progression/etapes/etape_exemple_1.tres" id="3_s1"]
+[ext_resource type="Resource" path="res://progression/etapes/etape_exemple_2.tres" id="4_s2"]
+[ext_resource type="Resource" path="res://progression/etapes/etape_exemple_3.tres" id="5_s3"]
+[ext_resource type="Script" path="res://items/item_def.gd" id="6_item"]
+[ext_resource type="Resource" path="res://items/objets/bouclier.tres" id="7_bouclier"]
+[ext_resource type="Resource" path="res://items/objets/dash.tres" id="8_dash"]
+[ext_resource type="Resource" path="res://items/objets/fusee.tres" id="9_fusee"]
+[ext_resource type="Script" path="res://abilities/character_def.gd" id="10_char"]
+[ext_resource type="Resource" path="res://abilities/personnages/rembobineur.tres" id="11_rembobineur"]
+[ext_resource type="Resource" path="res://kart/stats/vitesse.tres" id="12_vitesse"]
+
+[resource]
+script = ExtResource("1_chapter")
+id = &"exemple_chapitre_1"
+display_name = "Chapitre 1 : Premiers tours (exemple, à remplacer)"
+note = "Exemple, à remplacer : petit chapitre de démonstration à 3 étapes."
+stages = Array[ExtResource("2_stage")]([ExtResource("3_s1"), ExtResource("4_s2"), ExtResource("5_s3")])
+chapter_items = Array[ExtResource("6_item")]([ExtResource("7_bouclier"), ExtResource("8_dash")])
+rare_item = ExtResource("9_fusee")
+chapter_drivers = Array[ExtResource("10_char")]([ExtResource("11_rembobineur")])
+unlock_kart_type = ExtResource("12_vitesse")
+chapter_cosmetics = PackedStringArray("peinture_exemple_or", "trainee_exemple_etoiles")
+completion_money_bonus = 150
+grants_mega_chest_on_complete = true

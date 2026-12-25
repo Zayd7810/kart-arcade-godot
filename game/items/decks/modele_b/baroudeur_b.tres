@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDeck" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://items/item_deck.gd" id="1_deck"]
+[ext_resource type="Resource" path="res://items/objets/projectile.tres" id="2_a1"]
+[ext_resource type="Resource" path="res://items/objets/bombe_grosse.tres" id="3_a2"]
+[ext_resource type="Resource" path="res://items/objets/soin.tres" id="4_d1"]
+[ext_resource type="Resource" path="res://items/objets/mur_grand.tres" id="5_d2"]
+[ext_resource type="Resource" path="res://items/objets/turbo_tout_terrain.tres" id="6_b1"]
+[ext_resource type="Resource" path="res://items/objets/turbo_triple.tres" id="7_b2"]
+
+[resource]
+script = ExtResource("1_deck")
+display_name = "Baroudeur B"
+attack_1 = ExtResource("2_a1")
+attack_2 = ExtResource("3_a2")
+defence_1 = ExtResource("4_d1")
+defence_2 = ExtResource("5_d2")
+boost_1 = ExtResource("6_b1")
+boost_2 = ExtResource("7_b2")

@@ -1,0 +1,363 @@
+[gd_resource type="Resource" script_class="TrackDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/track_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://tracks/track_segment.gd" id="2_segment"]
+[ext_resource type="Script" path="res://tracks/track_branch.gd" id="3_branch"]
+[ext_resource type="Script" path="res://tracks/track_patch.gd" id="4_patch"]
+[ext_resource type="Resource" path="res://tracks/surfaces/booster.tres" id="5_booster"]
+[ext_resource type="Resource" path="res://tracks/surfaces/glace.tres" id="6_ice"]
+[ext_resource type="Resource" path="res://tracks/surfaces/boue.tres" id="7_mud"]
+[ext_resource type="Script" path="res://tracks/track_obstacle.gd" id="8_obstacle"]
+
+[sub_resource type="Resource" id="p_mud"]
+script = ExtResource("4_patch")
+surface = ExtResource("7_mud")
+start = 48.0
+length = 26.0
+left = -7.0
+right = -1.0
+
+[sub_resource type="Resource" id="p_ice"]
+script = ExtResource("4_patch")
+surface = ExtResource("6_ice")
+start = 5.0
+length = 37.0
+left = -7.0
+right = 7.0
+
+[sub_resource type="Resource" id="p_pad_east"]
+script = ExtResource("4_patch")
+surface = ExtResource("5_booster")
+start = 15.0
+right = 6.0
+left = 2.0
+
+[sub_resource type="Resource" id="p_pad_fork_1"]
+script = ExtResource("4_patch")
+surface = ExtResource("5_booster")
+start = 10.0
+left = -3.0
+right = 3.0
+
+[sub_resource type="Resource" id="p_pad_fork_2"]
+script = ExtResource("4_patch")
+surface = ExtResource("5_booster")
+start = 25.0
+left = -3.0
+right = 3.0
+
+[sub_resource type="Resource" id="s01"]
+script = ExtResource("2_segment")
+label = "Ligne droite de départ"
+length = 230.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s02"]
+script = ExtResource("2_segment")
+label = "Sous le pont"
+length = 50.0
+grass_side = 3
+
+[sub_resource type="Resource" id="s03"]
+script = ExtResource("2_segment")
+label = "Vers le virage à 30°"
+length = 95.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s04"]
+script = ExtResource("2_segment")
+label = "Virage penché à 30° (R40)"
+radius = 40.0
+angle = 90.0
+bank = 30.0
+transition = 30.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s05"]
+script = ExtResource("2_segment")
+label = "Avant la bosse"
+length = 30.0
+transition = 30.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s06"]
+script = ExtResource("2_segment")
+label = "Montée (15 %)"
+length = 40.0
+rise = 6.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s07"]
+script = ExtResource("2_segment")
+label = "Sommet"
+length = 30.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s08"]
+script = ExtResource("2_segment")
+label = "Descente (15 %)"
+length = 40.0
+rise = -6.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s09"]
+script = ExtResource("2_segment")
+label = "Vers le virage à 50°"
+length = 20.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2_segment")
+label = "Virage penché à 50° (R50)"
+radius = 50.0
+angle = 90.0
+bank = 50.0
+transition = 40.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2_segment")
+label = "Ligne droite de l'est"
+patches = Array[ExtResource("4_patch")]([SubResource("p_mud")])
+length = 80.0
+transition = 40.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2_segment")
+label = "Virage 3 (R30, à plat)"
+patches = Array[ExtResource("4_patch")]([SubResource("p_ice")])
+radius = 30.0
+angle = 90.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2_segment")
+label = "Avant la montée"
+patches = Array[ExtResource("4_patch")]([SubResource("p_pad_east")])
+length = 40.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2_segment")
+label = "Montée vers le pont (10 %)"
+length = 100.0
+rise = 10.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2_segment")
+label = "Palier avant le pont"
+length = 55.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2_segment")
+label = "Pont"
+length = 50.0
+bridge = true
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("2_segment")
+label = "Palier après le pont"
+length = 30.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("2_segment")
+label = "Tremplin du bord"
+length = 6.0
+ramp_height = 0.8
+ramp_length = 5.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s18b"]
+script = ExtResource("2_segment")
+label = "Descente raide (29 %)"
+length = 35.0
+rise = -10.0
+transition = 6.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s18c"]
+script = ExtResource("2_segment")
+label = "Grande rampe"
+length = 45.0
+ramp_height = 3.5
+ramp_length = 14.0
+transition = 25.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("2_segment")
+label = "Avant le virage 4"
+length = 44.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("2_segment")
+label = "Virage 4 (R35, à plat)"
+radius = 35.0
+angle = -90.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("2_segment")
+label = "Longue ligne droite"
+length = 10.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s21b"]
+script = ExtResource("2_segment")
+label = "Bifurcation : tout droit"
+length = 150.0
+grass_side = 2
+
+[sub_resource type="Resource" id="s21c"]
+script = ExtResource("2_segment")
+label = "Après la bifurcation"
+length = 40.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b1"]
+script = ExtResource("2_segment")
+label = "Chemin : vers l'ouest (R50)"
+radius = 50.0
+angle = 45.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b2"]
+script = ExtResource("2_segment")
+label = "Chemin : vers le sud (R50)"
+patches = Array[ExtResource("4_patch")]([SubResource("p_pad_fork_1")])
+radius = 50.0
+angle = -45.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b3"]
+script = ExtResource("2_segment")
+label = "Chemin : ligne droite"
+length = 8.578644
+grass_side = 1
+
+[sub_resource type="Resource" id="b4"]
+script = ExtResource("2_segment")
+label = "Chemin : vers l'est (R50)"
+patches = Array[ExtResource("4_patch")]([SubResource("p_pad_fork_2")])
+radius = 50.0
+angle = -45.0
+grass_side = 1
+
+[sub_resource type="Resource" id="b5"]
+script = ExtResource("2_segment")
+label = "Chemin : retour (R50)"
+radius = 50.0
+angle = 45.0
+grass_side = 1
+
+[sub_resource type="Resource" id="fork"]
+script = ExtResource("3_branch")
+label = "Chemin de l'ouest"
+from = 1273.4734306532089
+to = 1423.4734306532089
+segments = Array[ExtResource("2_segment")]([SubResource("b1"), SubResource("b2"), SubResource("b3"), SubResource("b4"), SubResource("b5")])
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("2_segment")
+label = "Virage penché à 70° (R55)"
+radius = 55.0
+angle = -90.0
+bank = -70.0
+transition = 40.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s23"]
+script = ExtResource("2_segment")
+label = "Ligne droite du sud"
+length = 40.0
+transition = 40.0
+grass_side = 1
+
+[sub_resource type="Resource" id="h1"]
+script = ExtResource("2_segment")
+label = "Vers le face-à-face (R30)"
+radius = 30.0
+angle = 90.0
+grass_side = 1
+
+[sub_resource type="Resource" id="h2"]
+script = ExtResource("2_segment")
+label = "Face-à-face (aller)"
+length = 60.0
+grass_side = 3
+
+[sub_resource type="Resource" id="h3"]
+script = ExtResource("2_segment")
+label = "Raquette : entrée (R25)"
+radius = 25.0
+angle = 60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="h4"]
+script = ExtResource("2_segment")
+label = "Raquette (R25)"
+radius = 25.0
+angle = -300.0
+grass_side = 1
+
+[sub_resource type="Resource" id="h5"]
+script = ExtResource("2_segment")
+label = "Raquette : sortie (R25)"
+radius = 25.0
+angle = 60.0
+grass_side = 1
+
+[sub_resource type="Resource" id="h6"]
+script = ExtResource("2_segment")
+label = "Face-à-face (retour)"
+retrace = 28
+
+[sub_resource type="Resource" id="h7"]
+script = ExtResource("2_segment")
+label = "Sortie du face-à-face (R30)"
+radius = 30.0
+angle = 90.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s23b"]
+script = ExtResource("2_segment")
+label = "Fin de la ligne droite du sud"
+length = 30.0
+grass_side = 1
+
+[sub_resource type="Resource" id="s24"]
+script = ExtResource("2_segment")
+label = "Virage 6 (R35, à plat)"
+radius = 35.0
+angle = -90.0
+grass_side = 1
+
+[sub_resource type="Resource" id="o_pendulum"]
+script = ExtResource("8_obstacle")
+label = "Pendule"
+distance = 973.0
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Circuit des limites"
+laps = 2
+segments = Array[ExtResource("2_segment")]([SubResource("s01"), SubResource("s02"), SubResource("s03"), SubResource("s04"), SubResource("s05"), SubResource("s06"), SubResource("s07"), SubResource("s08"), SubResource("s09"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s18b"), SubResource("s18c"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s21b"), SubResource("s21c"), SubResource("s22"), SubResource("s23"), SubResource("h1"), SubResource("h2"), SubResource("h3"), SubResource("h4"), SubResource("h5"), SubResource("h6"), SubResource("h7"), SubResource("s23b"), SubResource("s24")])
+road_width = 14.0
+shoulder_width = 5.0
+wall_height = 1.2
+wall_thickness = 1.0
+start_distance = 100.0
+grid_columns = 3
+grid_column_spacing = 4.5
+grid_row_spacing = 6.0
+grid_stagger = 1.5
+grid_front_gap = 4.0
+item_rows = PackedFloat64Array(330, 720, 1265, 1660)
+branches = Array[ExtResource("3_branch")]([SubResource("fork")])
+item_row_families = PackedStringArray("DTTA", "TDDA", "ADDT", "ATDT")
+obstacles = Array[ExtResource("8_obstacle")]([SubResource("o_pendulum")])

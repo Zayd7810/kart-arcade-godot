@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/giant_effect.gd" id="3_giant"]
+[ext_resource type="Script" path="res://powers/squash_effect.gd" id="4_squash"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+
+[sub_resource type="Resource" id="Resource_giant_levers"]
+script = ExtResource("5_levers")
+speed_factor = 1.25
+acceleration_factor = 1.3
+untouchable = true
+
+[sub_resource type="Resource" id="Resource_squash_levers"]
+script = ExtResource("5_levers")
+speed_factor = 0.72
+acceleration_factor = 0.8
+
+[sub_resource type="Resource" id="Resource_squash"]
+script = ExtResource("4_squash")
+duration = 3.0
+visual_scale = Vector3(1.2, 0.35, 1.1)
+levers = SubResource("Resource_squash_levers")
+aura_color = Color(1, 0.45, 0.15, 0.25)
+
+[sub_resource type="Resource" id="Resource_giant"]
+script = ExtResource("3_giant")
+duration = 7.0
+visual_scale = 1.8
+levers = SubResource("Resource_giant_levers")
+squash = SubResource("Resource_squash")
+aura_color = Color(1, 0.45, 0.15, 0.2)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Géant"
+description = "Pendant 7 s, tu grandis, roules plus vite, ignores les dangers et aplatis les karts touchés (ralentis 3 s)."
+color = Color(0.95, 0.42, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_giant")])
+bot_moment = 27
+bot_wait_max = 12.0

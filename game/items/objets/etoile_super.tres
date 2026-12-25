@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="4_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+
+[sub_resource type="Resource" id="Turbo"]
+script = ExtResource("3_boost")
+duration = 3.4
+
+[sub_resource type="Resource" id="StarLevers"]
+script = ExtResource("5_levers")
+speed_factor = 1.1
+ignore_rough = true
+untouchable = true
+weight_factor = 4.0
+
+[sub_resource type="Resource" id="Star"]
+script = ExtResource("4_lever")
+duration = 3.4
+levers = SubResource("StarLevers")
+aura_color = Color(1, 0.84, 0.18, 0.52)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Super étoile"
+description = "Pendant 3,4 s, fonce plus vite, ignore les dangers et les sols lents et pousse les autres karts sur le côté au contact."
+color = Color(1, 0.79, 0.16, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Turbo"), SubResource("Star")])
+bot_moment = 4
+bot_wait_max = 10.0
+slot_tier = 2

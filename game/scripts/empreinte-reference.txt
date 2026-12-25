@@ -1,0 +1,8 @@
+sans objets, moyen, graine 1 : 4439 ticks, 43b71db12aa2b2d07cc30764f5d99de4fa1ef4408dac830947c7d6c2e06ef3df
+entre amis, facile, graine 4, mystère : 5316 ticks, 003e02f4d9e63948a5e814933ad403ad8c2cc069ff82db7980ecad0883825373
+entre amis, moyen, graine 4, couleur : 4611 ticks, 89558a247fff15e290f225443e088f83b96a6bd15b43b4485cff4a9566fc8f3d
+compétition, difficile, graine 4, couleur : 4244 ticks, 99dda91a68397a2cc799a7fde7acf9a03b5ab8820e9b522d893f7b7ed9b7427e
+compétition, moyen, graine 5, mystère : 4695 ticks, 3bfd283076220824bb1501aabcf0a7ed838f2c9a697d074e1c48b09935e90c0d
+entre amis, moyen, graine 6, mystère, 12 karts : 4550 ticks, d06e13710872191d3b3668807d6bc743bceb445258df9d773045bbb5baa57e21
+limites, sans objets, difficile, graine 2 : 8413 ticks, 258b282f9ebd366cadbbe07825deb091bcb2d0a44ccecaef9e676668c38eb772
+limites, entre amis, moyen, graine 3, mystère : 8761 ticks, 753cc277580378b553b3744c14ad71445199ce6feb3a453a7b68a62b6e97edd8

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/vision_effect.gd" id="3_vision"]
+[ext_resource type="Resource" path="res://items/objets/flash.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Vision"]
+script = ExtResource("3_vision")
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Encre"
+description = "Masque une partie de la vue de la cible (devant à toute distance, ou derrière si tu es 1er)."
+color = Color(0.55, 0.31, 0.78, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Vision")])
+strong_version = ExtResource("4_strong")
+bot_moment = 16
+family = 1
+has_strong_form = true
+slot_tier = 1

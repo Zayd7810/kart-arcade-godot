@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/shield_effect.gd" id="3_shield"]
+
+[sub_resource type="Resource" id="Shield"]
+script = ExtResource("3_shield")
+duration = 4.0
+sends_back = false
+aura_color = Color(0.25, 0.85, 1, 0.36)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Bouclier"
+description = "Pendant 4 s, bloque le premier coup reçu, puis disparaît."
+color = Color(0.25, 0.85, 1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Shield")])
+family = 1
+bot_moment = 3
+bot_wait_max = 12.0

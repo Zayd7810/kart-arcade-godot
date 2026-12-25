@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/hot_potato_effect.gd" id="3_potato"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="4_impact"]
+
+[sub_resource type="Resource" id="Impact"]
+script = ExtResource("4_impact")
+hit_time = 1.15
+
+[sub_resource type="Resource" id="Potato"]
+script = ExtResource("3_potato")
+use_common_target = true
+impact = SubResource("Impact")
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Patate brûlante"
+description = "Patate à tête-à-queue plus long, sur la cible devant ou derrière à toute distance. Déclenche aussitôt une patate déjà portée."
+color = Color(1, 0.36, 0.15, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Potato")])
+bot_moment = 12
+family = 0
+slot_tier = 2

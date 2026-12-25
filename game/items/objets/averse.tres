@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/cloud_effect.gd" id="3_cloud"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="4_levers"]
+
+[sub_resource type="Resource" id="Resource_slippery"]
+script = ExtResource("4_levers")
+speed_factor = 0.8
+acceleration_factor = 0.85
+grip_factor = 0.35
+
+[sub_resource type="Resource" id="Resource_cloud"]
+script = ExtResource("3_cloud")
+target = 2
+whole_track = true
+form_time = 0.4
+duration = 5.0
+wet_after = 0.2
+levers = SubResource("Resource_slippery")
+screen_color = Color(0.25, 0.4, 0.75, 0.16)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Averse"
+description = "Il pleut sur toute la piste pendant 5 s : tous les karts sauf toi glissent et ralentissent, sauf sous bouclier. Utilisable dans tous les modes."
+color = Color(0.2, 0.4, 0.95, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_cloud")])
+family = 0
+weight = 0.3
+bot_moment = 6
+bot_wait_max = 10.0
+has_strong_form = false
+slot_tier = 2

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+[ext_resource type="Script" path="res://powers/autopilot_effect.gd" id="4_autopilot"]
+[ext_resource type="Resource" path="res://items/objets/fusee_super.tres" id="5_strong"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="6_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="7_levers"]
+
+[sub_resource type="Resource" id="Resource_boost"]
+script = ExtResource("3_boost")
+duration = 1.5
+
+[sub_resource type="Resource" id="Resource_autopilot"]
+script = ExtResource("4_autopilot")
+duration = 1.5
+ends_on_hit = true
+aura_color = Color(1, 0.35, 0.1, 0.22)
+
+[sub_resource type="Resource" id="Resource_heavy"]
+script = ExtResource("7_levers")
+weight_factor = 1.5
+
+[sub_resource type="Resource" id="Resource_push"]
+script = ExtResource("6_lever")
+duration = 1.5
+levers = SubResource("Resource_heavy")
+ends_on_hit = true
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Fusée"
+description = "Une seconde et demie de turbo en pilote automatique : la fusée suit la route toute seule, virages compris, un peu plus lourde, mais n'esquive rien."
+color = Color(1, 0.35, 0.1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_boost"), SubResource("Resource_autopilot"), SubResource("Resource_push")])
+strong_version = ExtResource("5_strong")
+bot_moment = 5
+bot_wait_max = 12.0
+has_strong_form = true
+slot_tier = 3

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ProgressionSettings" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://progression/progression_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://abilities/character_def.gd" id="2_char"]
+[ext_resource type="Resource" path="res://abilities/personnages/fonceur.tres" id="3_fonceur"]
+[ext_resource type="Resource" path="res://abilities/personnages/gardien.tres" id="4_gardien"]
+[ext_resource type="Resource" path="res://abilities/personnages/semeur.tres" id="5_semeur"]
+[ext_resource type="Script" path="res://kart/kart_stats.gd" id="6_kart"]
+[ext_resource type="Resource" path="res://kart/stats/equilibre.tres" id="7_equilibre"]
+[ext_resource type="Script" path="res://items/item_def.gd" id="8_item"]
+[ext_resource type="Resource" path="res://items/objets/projectile.tres" id="9_proj"]
+[ext_resource type="Resource" path="res://items/objets/piege.tres" id="10_piege"]
+[ext_resource type="Resource" path="res://items/objets/turbo.tres" id="11_turbo"]
+[ext_resource type="Resource" path="res://items/objets/bombe.tres" id="12_bombe"]
+
+[resource]
+script = ExtResource("1_settings")
+starting_money = 0
+starting_drivers = Array[ExtResource("2_char")]([ExtResource("3_fonceur"), ExtResource("4_gardien"), ExtResource("5_semeur")])
+starting_kart_types = Array[ExtResource("6_kart")]([ExtResource("7_equilibre")])
+starting_items = Array[ExtResource("8_item")]([ExtResource("9_proj"), ExtResource("10_piege"), ExtResource("11_turbo"), ExtResource("12_bombe")])
+replay_money_ratio = 0.35
+fail_money_ratio = 0.25
+medal_money_bonuses = PackedInt32Array(0, 25, 50, 100)
+duplicate_cosmetic_money = 50
+quick_race_money_per_minute = 15
+item_drop_mode = 2
+normal_chest_item_chance = 0.5
+gold_chest_item_chance = 0.85
+rare_item_chance = 0.15
+rare_pity_threshold = 15
+normal_chest_cosmetic_chance = 0.4
+normal_chest_chapter_cosmetic_share = 0.25
+gold_chest_chapter_cosmetic_share = 0.65
+normal_chest_money_min = 20
+normal_chest_money_max = 40
+gold_chest_money_min = 60
+gold_chest_money_max = 100
+chapter_chest_money_min = 150
+chapter_chest_money_max = 250
+daily_chest_enabled = false
+daily_chest_podiums_required = 3
+daily_chest_money_bonus = 75
+mastery_thresholds = PackedInt32Array(25, 100, 300)
+stage_retry_allowance = 1
+duel_items_enabled = false
+duel_ultis_enabled = true

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/vision_effect.gd" id="3_vision"]
+
+[sub_resource type="Resource" id="Vision"]
+script = ExtResource("3_vision")
+duration = 2.8
+hold_time = 2.0
+flash = true
+steer_delay = 8
+aim_error = 1.1
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Flash"
+description = "Envoie une boule lumineuse au-dessus de toi qui explose après 0,5 s : éblouit tout kart dans son champ de vue jusqu'à 40 m."
+color = Color(0.98, 0.9, 0.57, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Vision")])
+bot_moment = 16
+family = 1
+slot_tier = 2

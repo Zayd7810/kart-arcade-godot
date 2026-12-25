@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="3_hazard"]
+[ext_resource type="Script" path="res://powers/trap_trail_effect.gd" id="4_trail"]
+[ext_resource type="Resource" path="res://items/objets/encre.tres" id="5_ink"]
+[ext_resource type="Resource" path="res://items/objets/flaque_huile.tres" id="6_oil"]
+[ext_resource type="Resource" path="res://items/objets/flash.tres" id="7_flash"]
+
+[sub_resource type="Resource" id="Resource_ink"]
+script = ExtResource("3_hazard")
+launch = 1
+lifetime = 10.0
+contact_power = ExtResource("5_ink")
+
+[sub_resource type="Resource" id="Resource_flash"]
+script = ExtResource("3_hazard")
+launch = 1
+lifetime = 10.0
+contact_power = ExtResource("7_flash")
+
+[sub_resource type="Resource" id="Resource_trail"]
+script = ExtResource("4_trail")
+launch = 1
+lifetime = 10.0
+repeat_for = 3.0
+repeat_every = 0.4
+ink = SubResource("Resource_ink")
+oil = ExtResource("6_oil")
+flash = SubResource("Resource_flash")
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Semis de pièges"
+sound = &"ulti_semeur"
+description = "Pendant 3 s, tu alternes pièges, encre, huile et flash derrière toi toutes les 0,4 s. Ils restent 10 s sur la piste."
+color = Color(0.55, 0.9, 0.3, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_trail")])
+bot_moment = 2
+bot_wait_max = 10.0

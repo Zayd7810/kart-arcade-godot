@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="StageDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://progression/stage_def.gd" id="1_stage"]
+[ext_resource type="Script" path="res://progression/stage_event_def.gd" id="2_event"]
+[ext_resource type="Resource" path="res://tracks/circuit_gris.tres" id="3_gris"]
+[ext_resource type="Resource" path="res://tracks/circuit_limites.tres" id="4_limites"]
+[ext_resource type="Resource" path="res://input/bots/moyen.tres" id="5_moyen"]
+[ext_resource type="Resource" path="res://abilities/personnages/rembobineur.tres" id="6_rembobineur"]
+
+[sub_resource type="Resource" id="ev_1"]
+script = ExtResource("2_event")
+mode = 4
+track = ExtResource("3_gris")
+laps = 3
+
+[sub_resource type="Resource" id="ev_2"]
+script = ExtResource("2_event")
+mode = 1
+track = ExtResource("4_limites")
+laps = 2
+
+[resource]
+script = ExtResource("1_stage")
+id = &"exemple_etape_3"
+display_name = "Duel de l'Horloger (exemple, à remplacer)"
+note = "Exemple, à remplacer : étape 3 avec duel 1v1 pour gagner l'Horloger."
+events = Array[ExtResource("2_event")]([SubResource("ev_1"), SubResource("ev_2")])
+bot_skill = ExtResource("5_moyen")
+items_enabled = true
+require_gold_to_pass = false
+is_duel = true
+duel_driver = ExtResource("6_rembobineur")
+duel_items_override = -1
+pass_points = 15
+bronze_points = 15
+silver_points = 22
+gold_points = 28
+first_clear_money = 150
+replay_money = 0

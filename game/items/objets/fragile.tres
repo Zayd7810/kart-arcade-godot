@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/fragile_effect.gd" id="3_fragile"]
+[ext_resource type="Script" path="res://powers/hazard_effect.gd" id="4_impact"]
+[ext_resource type="Resource" path="res://items/objets/fragile_forte.tres" id="5_strong"]
+
+[sub_resource type="Resource" id="Impact"]
+script = ExtResource("4_impact")
+hit_time = 0.75
+
+[sub_resource type="Resource" id="Fragile"]
+script = ExtResource("3_fragile")
+impact = SubResource("Impact")
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Fragile"
+description = "Marque tous les karts devant toi (ou juste le 2e si tu es 1er) pendant 5 s. Leur premier choc les fait partir en tête-à-queue."
+color = Color(1, 0.79, 0.3, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Fragile")])
+strong_version = ExtResource("5_strong")
+bot_moment = 17
+family = 0
+has_strong_form = true
+slot_tier = 1

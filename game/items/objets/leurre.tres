@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/decoy_effect.gd" id="3_decoy"]
+[ext_resource type="Resource" path="res://items/objets/leurre_double.tres" id="4_strong"]
+
+[sub_resource type="Resource" id="Decoy"]
+script = ExtResource("3_decoy")
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Leurre"
+description = "Lâche un faux kart derrière toi (ou à côté si la place manque) qui roule 4 s et peut intercepter un tir."
+color = Color(0.22, 0.8, 0.84, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Decoy")])
+strong_version = ExtResource("4_strong")
+bot_moment = 19
+bot_wait_max = 10.0
+family = 1
+has_strong_form = true
+slot_tier = 1

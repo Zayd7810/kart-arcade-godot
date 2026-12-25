@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/isolation_effect.gd" id="3_isolation"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="4_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+[ext_resource type="Script" path="res://powers/duel_shot_effect.gd" id="6_shot"]
+
+[sub_resource type="Resource" id="Resource_reward_levers"]
+script = ExtResource("5_levers")
+speed_factor = 1.12
+acceleration_factor = 1.15
+
+[sub_resource type="Resource" id="Resource_reward"]
+script = ExtResource("4_lever")
+duration = 3.0
+levers = SubResource("Resource_reward_levers")
+aura_color = Color(1, 0.78, 0.25, 0.25)
+
+[sub_resource type="Resource" id="Resource_penalty_levers"]
+script = ExtResource("5_levers")
+speed_factor = 0.76
+acceleration_factor = 0.8
+
+[sub_resource type="Resource" id="Resource_penalty"]
+script = ExtResource("4_lever")
+duration = 2.5
+levers = SubResource("Resource_penalty_levers")
+aura_color = Color(0.2, 0.42, 0.95, 0.28)
+screen_color = Color(0.15, 0.25, 0.72, 0.16)
+
+[sub_resource type="Resource" id="Resource_shot"]
+script = ExtResource("6_shot")
+speed = 72.0
+lifetime = 3.0
+radius = 0.5
+hit_time = 0.0
+owner_safe_time = 3.0
+shot_color = Color(0.95, 0.25, 0.45, 1)
+
+[sub_resource type="Resource" id="Resource_isolation"]
+script = ExtResource("3_isolation")
+duration = 10.0
+reach = 100.0
+reward_boost = 3.0
+reward_effect = SubResource("Resource_reward")
+penalty_duration = 2.5
+penalty_effect = SubResource("Resource_penalty")
+shot_effect = SubResource("Resource_shot")
+aura_color = Color(0.22, 0.72, 1, 0.22)
+screen_color = Color(0.16, 0.56, 0.96, 0.09)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Isolement"
+description = "Isole pendant 10 s le kart juste devant (100 m au plus). Chaque duelliste reçoit 3 tirs qui partent du côté de son adversaire. Le premier qui touche l'autre gagne 3 s de turbo renforcé et le perdant est ralenti 2,5 s."
+color = Color(0.22, 0.72, 1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_isolation")])
+bot_moment = 33
+bot_wait_max = 10.0

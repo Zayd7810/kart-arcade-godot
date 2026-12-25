@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boomerang_effect.gd" id="3_boomerang"]
+
+[sub_resource type="Resource" id="Resource_boomerang"]
+script = ExtResource("3_boomerang")
+outbound_time = 1.4
+speed = 64.0
+lifetime = 5.0
+radius = 0.55
+hit_time = 0.55
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Boomerang longue portée"
+description = "Part plus loin avant de revenir vers ta position actuelle et disparaît en te rejoignant. Transperce tous les karts à l’aller et au retour."
+color = Color(0.18, 0.83, 1, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_boomerang")])
+bot_moment = 14
+family = 0
+slot_tier = 2

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/boost_effect.gd" id="3_boost"]
+[ext_resource type="Script" path="res://powers/lever_effect.gd" id="4_lever"]
+[ext_resource type="Script" path="res://kart/kart_levers.gd" id="5_levers"]
+[ext_resource type="Resource" path="res://items/objets/etoile_super.tres" id="6_strong"]
+
+[sub_resource type="Resource" id="Turbo"]
+script = ExtResource("3_boost")
+duration = 1.1
+
+[sub_resource type="Resource" id="StarLevers"]
+script = ExtResource("5_levers")
+ignore_rough = true
+untouchable = true
+weight_factor = 1.6
+
+[sub_resource type="Resource" id="Star"]
+script = ExtResource("4_lever")
+duration = 1.1
+levers = SubResource("StarLevers")
+aura_color = Color(1, 0.84, 0.18, 0.34)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Étoile"
+description = "Pendant 1,1 s, accélère, traverse les dangers, roule à pleine vitesse sur l’herbe et la boue et bouscule légèrement les autres karts."
+color = Color(1, 0.79, 0.16, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Turbo"), SubResource("Star")])
+strong_version = ExtResource("6_strong")
+bot_wait_max = 6.0
+has_strong_form = true
+slot_tier = 3

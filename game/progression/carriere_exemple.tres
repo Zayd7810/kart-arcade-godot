@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CareerDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://progression/career_def.gd" id="1_career"]
+[ext_resource type="Resource" path="res://progression/reglages_progression.tres" id="2_settings"]
+[ext_resource type="Script" path="res://progression/chapter_def.gd" id="3_chapter"]
+[ext_resource type="Resource" path="res://progression/chapitre_exemple_1.tres" id="4_ch1"]
+
+[resource]
+script = ExtResource("1_career")
+display_name = "Carrière (exemple, à remplacer)"
+settings = ExtResource("2_settings")
+chapters = Array[ExtResource("3_chapter")]([ExtResource("4_ch1")])
+general_cosmetics = PackedStringArray("peinture_exemple_rouge", "peinture_exemple_bleue", "klaxon_exemple_retro")

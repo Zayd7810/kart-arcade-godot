@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://abilities/character_def.gd" id="1_character"]
+[ext_resource type="Resource" path="res://abilities/ultis/semeur.tres" id="2_ulti"]
+
+[resource]
+script = ExtResource("1_character")
+display_name = "Semeur"
+color = Color(0.55, 0.9, 0.3, 1)
+ulti = ExtResource("2_ulti")
+look = &"tonneau"

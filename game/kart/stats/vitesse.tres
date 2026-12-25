@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="KartStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://kart/kart_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Vitesse"
+description = "Plus rapide en ligne droite et plus lourd dans les contacts, mais accélération lente et virages larges."
+weight = 1.35
+max_speed = 33.5
+acceleration = 16.0
+acceleration_curve = 1.6
+turn_rate = 2.05
+high_speed_turn_factor = 0.62
+steer_response = 6.5
+grip = 17.5
+max_grip = 58.0
+drift_min_speed = 16.5
+drift_turn_rate = 1.15
+drift_steer_range = 1.0
+drift_slip_angle = 20.0
+drift_grip = 10.0
+drift_drag = 3.0
+drift_tight_bonus = 0.5
+drift_level_1_charge = 0.9
+drift_level_2_charge = 1.8
+drift_level_3_charge = 2.9
+mini_turbo_1_duration = 0.3
+mini_turbo_2_duration = 0.6
+mini_turbo_3_duration = 0.95
+boost_speed_bonus = 7.5
+boost_acceleration = 41.0
+visual_body_scale = Vector3(1.02, 0.88, 1.18)
+visual_wheel_scale = Vector2(1.06, 1.1)
+visual_wing_scale = Vector3(1.16, 1.25, 1.35)
+visual_trim_color = Color(0.82, 0.62, 0.18, 1)

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="PowerDef" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://powers/power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/puppet_effect.gd" id="3_puppet"]
+[ext_resource type="Script" path="res://powers/autopilot_effect.gd" id="4_autopilot"]
+
+[sub_resource type="Resource" id="Resource_autopilot"]
+script = ExtResource("4_autopilot")
+duration = 3.0
+ends_on_hit = true
+aura_color = Color(0.85, 0.25, 0.95, 0.22)
+
+[sub_resource type="Resource" id="Resource_puppet"]
+script = ExtResource("3_puppet")
+duration = 3.0
+reach = 40.0
+autopilot = SubResource("Resource_autopilot")
+aura_color = Color(0.85, 0.25, 0.95, 0.38)
+screen_color = Color(0.75, 0.2, 0.9, 0.16)
+
+[resource]
+script = ExtResource("1_power")
+display_name = "Marionnettiste"
+description = "Prend pendant 3 s les commandes du kart juste devant (40 m au plus), tandis que ton kart suit la route tout seul."
+color = Color(0.85, 0.25, 0.95, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Resource_puppet")])
+bot_moment = 26
+bot_wait_max = 10.0

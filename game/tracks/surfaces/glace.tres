@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tracks/surface_def.gd" id="1_surface"]
+
+[resource]
+script = ExtResource("1_surface")
+display_name = "Glace"
+acceleration_factor = 0.5
+grip_factor = 0.25
+color = Color(0.72, 0.88, 0.96, 1)
+rolling_sound = &"sol_glace"

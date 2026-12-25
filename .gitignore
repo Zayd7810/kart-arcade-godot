@@ -1,0 +1,13 @@
+# Godot cache and generated files
+game/.godot/
+game/android/
+tools/bench-physique/.godot/
+# Physics bench run files (tools/bench-physique/comparer.cmd)
+tools/bench-physique/override.cfg
+tools/bench-physique/resultats.jsonl
+# Build outputs
+build/
+*.apk
+*.aab
+*.idsig
+*.keystore

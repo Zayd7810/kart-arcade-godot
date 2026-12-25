@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://powers/power_effect.gd" id="2_effect"]
+[ext_resource type="Script" path="res://powers/dash_effect.gd" id="3_dash"]
+
+[sub_resource type="Resource" id="Dash"]
+script = ExtResource("3_dash")
+duration = 0.2
+distance = 4.0
+ends_on_hit = true
+aura_color = Color(0.58, 0.98, 0.79, 0.46)
+
+[resource]
+script = ExtResource("1_item")
+display_name = "Dash"
+description = "Fais un écart net de 4 m du côté où tu braques pour esquiver un tir."
+color = Color(0.58, 0.98, 0.79, 1)
+effects = Array[ExtResource("2_effect")]([SubResource("Dash")])
+family = 1
+bot_moment = 8
